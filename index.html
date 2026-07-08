@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi otra pauta — Red de apoyo del gremio de eventos</title>
+  <meta name="description" content="Directorio de talento técnico del gremio de la producción de eventos en Venezuela. Perfiles verificados y contacto directo por WhatsApp.">
+  <meta name="theme-color" content="#2A25C9">
+  <link rel="icon" href="assets/logo.jpg">
+  <link rel="apple-touch-icon" href="assets/logo.jpg">
+  <!-- Open Graph / WhatsApp preview. Cambiá og:url y og:image a la URL absoluta tras el deploy. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mi otra pauta — Red de apoyo del gremio">
+  <meta property="og:description" content="El talento técnico del gremio de eventos, a un mensaje de distancia.">
+  <meta property="og:image" content="assets/logo.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="mop">
+  <header class="hero">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">
+          <span class="plate"><img src="assets/logo.jpg" alt="Mi otra pauta" width="44" height="44"></span>
+          <div><b>Mi otra pauta</b><span>Red de apoyo del gremio</span></div>
+        </div>
+        <button class="theme-toggle" id="themeBtn" type="button" aria-label="Cambiar tema">◐ Tema</button>
+      </div>
+      <p class="eyebrow reveal">Pauta 00 · Venezuela · Gremio de eventos</p>
+      <h1 class="reveal">Cuando el escenario calla,<br><span class="thin">el talento sigue.</span></h1>
+      <p class="lead reveal">El directorio hecho por y para el gremio de la producción de eventos.
+        Perfiles reales, habilidades verificadas y contacto directo por WhatsApp — para que la primera
+        opción ante cualquier necesidad sea un colega.</p>
+      <div class="cues reveal">
+        <span>◇ <b>Verificado</b> · perfiles revisados uno a uno</span>
+        <span>◇ <b>Directo</b> · sin intermediarios ni comisiones</span>
+        <span>◇ <b>Gratis</b> · para quien contrata y para quien se suma</span>
+      </div>
+      <div class="cta-row reveal">
+        <a class="btn btn-primary" href="#directorio">Ver perfiles</a>
+        <button class="btn btn-ghost js-open" type="button">Cargar tu perfil</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="blk">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Pauta 01 · Por qué existimos</p>
+        <h2>Reinventarnos es nuestra mejor producción</h2>
+      </div>
+      <div class="manifesto">
+        <div class="reveal">
+          <p>El silencio ha invadido nuestros escenarios y, para el gremio de los eventos, la realidad
+            de nuestro país nos obligó a una pausa inesperada. El país nos pide prudencia y distancia
+            de las grandes celebraciones — pero eso no significa que nuestro talento deba detenerse.</p>
+          <p>Nuestras habilidades no se limitan a una consola o a un truss. Por eso nace esta red de
+            apoyo para seguir adelante juntos. Un espacio hecho por nosotros y para nosotros, donde
+            puedes registrarte, destacar esas otras habilidades que tienes y conectar con otros compañeros.</p>
+          <p>¿Necesitas apoyo para un mantenimiento, una reparación eléctrica, logística o cualquier
+            labor técnica fuera del mundo de los eventos? Búscalo aquí. Que la primera opción de
+            contratación ante una necesidad sea un colega del gremio.</p>
+        </div>
+        <blockquote class="pull reveal">“Nuestras habilidades no se detienen con las luces.”
+          <small>— El gremio</small></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="directorio">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Pauta 02 · El directorio</p>
+        <h2>Talento técnico, a un mensaje de distancia</h2>
+        <p>Filtrá por habilidad o buscá por nombre, oficio o ciudad. Cada perfil fue revisado antes de publicarse.</p>
+      </div>
+      <div class="toolbar reveal">
+        <div class="field">
+          <input type="search" id="q" placeholder="Buscar por nombre, oficio o ciudad…" aria-label="Buscar">
+        </div>
+        <div class="field sel" style="flex:0 1 220px">
+          <select id="skill" aria-label="Filtrar por habilidad">
+            <option value="">Todas las habilidades</option>
+            <option value="sonido">Sonido</option><option value="iluminacion">Iluminación</option><option value="rigging">Rigging</option><option value="video">Video/LED</option><option value="produccion">Producción</option><option value="logistica">Logística</option><option value="carpinteria">Carpintería</option><option value="albanileria">Albañilería</option><option value="electricidad">Electricidad</option><option value="plomeria">Plomería</option><option value="vidrieria">Vidriería</option>
+          </select>
+        </div>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="grid" id="grid">
+        <article class="card" data-skills="carpinteria vidrieria" data-search="pedro marcano vidriería · carpintería caracas carpintería vidriería">
+          <div class="card-top">
+            <span class="ch">CH.01</span>
+            <span class="verif" title="Perfil revisado y aprobado">✓ Verificado</span>
+          </div>
+          <div class="who">
+            <span class="avatar" aria-hidden="true">PM</span>
+            <div class="who-t"><h3>Pedro Marcano</h3><p class="rol">Vidriería · Carpintería</p></div>
+          </div>
+          <div class="chips"><span class="chip">Carpintería</span><span class="chip">Vidriería</span></div>
+          <p class="bio">Estructuras a medida, vidrio y montaje de escenografía.</p>
+          <dl class="meta">
+            <div><dt>Ciudad</dt><dd><span class="dot"></span>Caracas</dd></div>
+            <div><dt>Experiencia</dt><dd>12 años</dd></div>
+            <div><dt>Trabajó en</dt><dd>Intermedios Show Design</dd></div>
+            <div><dt>Disponibilidad</dt><dd>disponible</dd></div>
+          </dl>
+          <div class="card-foot">
+            <span class="rec" title="Recomendado por el gremio">★ Recomendado</span>
+            <a class="wa" href="https://wa.me/584141234567?text=Hola Pedro, te vi en Mi otra pauta y me gustaría contratarte." target="_blank" rel="noopener">
+              <span class="wa-i" aria-hidden="true">✆</span> WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-skills="sonido" data-search="josé rondón sonido · audio en vivo valencia sonido">
+          <div class="card-top">
+            <span class="ch">CH.02</span>
+            <span class="verif" title="Perfil revisado y aprobado">✓ Verificado</span>
+          </div>
+          <div class="who">
+            <span class="avatar" aria-hidden="true">JR</span>
+            <div class="who-t"><h3>José Rondón</h3><p class="rol">Sonido · Audio en vivo</p></div>
+          </div>
+          <div class="chips"><span class="chip">Sonido</span></div>
+          <p class="bio">FOH y monitores, consolas digitales, líneas y microfonía.</p>
+          <dl class="meta">
+            <div><dt>Ciudad</dt><dd><span class="dot"></span>Valencia</dd></div>
+            <div><dt>Experiencia</dt><dd>8 años</dd></div>
+            <div><dt>Trabajó en</dt><dd>AudioPro Eventos</dd></div>
+            <div><dt>Disponibilidad</dt><dd>disponible</dd></div>
+          </dl>
+          <div class="card-foot">
+            
+            <a class="wa" href="https://wa.me/584241234567?text=Hola José, te vi en Mi otra pauta y me gustaría contratarte." target="_blank" rel="noopener">
+              <span class="wa-i" aria-hidden="true">✆</span> WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-skills="produccion logistica" data-search="maría alcántara producción · logística maracaibo producción logística">
+          <div class="card-top">
+            <span class="ch">CH.03</span>
+            <span class="verif" title="Perfil revisado y aprobado">✓ Verificado</span>
+          </div>
+          <div class="who">
+            <span class="avatar" aria-hidden="true">MA</span>
+            <div class="who-t"><h3>María Alcántara</h3><p class="rol">Producción · Logística</p></div>
+          </div>
+          <div class="chips"><span class="chip">Producción</span><span class="chip">Logística</span></div>
+          <p class="bio">Coordinación de crew, permisos, transporte y cronogramas.</p>
+          <dl class="meta">
+            <div><dt>Ciudad</dt><dd><span class="dot"></span>Maracaibo</dd></div>
+            <div><dt>Experiencia</dt><dd>10 años</dd></div>
+            <div><dt>Trabajó en</dt><dd>Zulia Live</dd></div>
+            <div><dt>Disponibilidad</dt><dd>fines de semana</dd></div>
+          </dl>
+          <div class="card-foot">
+            
+            <a class="wa" href="https://wa.me/584121234567?text=Hola María, te vi en Mi otra pauta y me gustaría contratarte." target="_blank" rel="noopener">
+              <span class="wa-i" aria-hidden="true">✆</span> WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-skills="rigging" data-search="luis guaramato rigging · estructuras (truss) caracas rigging">
+          <div class="card-top">
+            <span class="ch">CH.04</span>
+            <span class="verif" title="Perfil revisado y aprobado">✓ Verificado</span>
+          </div>
+          <div class="who">
+            <span class="avatar" aria-hidden="true">LG</span>
+            <div class="who-t"><h3>Luis Guaramato</h3><p class="rol">Rigging · Estructuras (truss)</p></div>
+          </div>
+          <div class="chips"><span class="chip">Rigging</span></div>
+          <p class="bio">Rigging certificado, truss, motores y trabajo en altura.</p>
+          <dl class="meta">
+            <div><dt>Ciudad</dt><dd><span class="dot"></span>Caracas</dd></div>
+            <div><dt>Experiencia</dt><dd>15 años</dd></div>
+            <div><dt>Trabajó en</dt><dd>Alturas C.A.</dd></div>
+            <div><dt>Disponibilidad</dt><dd>disponible</dd></div>
+          </dl>
+          <div class="card-foot">
+            <span class="rec" title="Recomendado por el gremio">★ Recomendado</span>
+            <a class="wa" href="https://wa.me/584161234567?text=Hola Luis, te vi en Mi otra pauta y me gustaría contratarte." target="_blank" rel="noopener">
+              <span class="wa-i" aria-hidden="true">✆</span> WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-skills="iluminacion" data-search="carlos volcán iluminación · luces robóticas barquisimeto iluminación">
+          <div class="card-top">
+            <span class="ch">CH.05</span>
+            <span class="verif" title="Perfil revisado y aprobado">✓ Verificado</span>
+          </div>
+          <div class="who">
+            <span class="avatar" aria-hidden="true">CV</span>
+            <div class="who-t"><h3>Carlos Volcán</h3><p class="rol">Iluminación · Luces robóticas</p></div>
+          </div>
+          <div class="chips"><span class="chip">Iluminación</span></div>
+          <p class="bio">Diseño y operación de luces, grandMA, DMX y patch.</p>
+          <dl class="meta">
+            <div><dt>Ciudad</dt><dd><span class="dot"></span>Barquisimeto</dd></div>
+            <div><dt>Experiencia</dt><dd>9 años</dd></div>
+            <div><dt>Trabajó en</dt><dd>Lumen Show</dd></div>
+            <div><dt>Disponibilidad</dt><dd>disponible</dd></div>
+          </dl>
+          <div class="card-foot">
+            
+            <a class="wa" href="https://wa.me/584261234567?text=Hola Carlos, te vi en Mi otra pauta y me gustaría contratarte." target="_blank" rel="noopener">
+              <span class="wa-i" aria-hidden="true">✆</span> WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-skills="electricidad" data-search="ana bracho electricidad · instalaciones maracaibo electricidad">
+          <div class="card-top">
+            <span class="ch">CH.06</span>
+            <span class="verif" title="Perfil revisado y aprobado">✓ Verificado</span>
+          </div>
+          <div class="who">
+            <span class="avatar" aria-hidden="true">AB</span>
+            <div class="who-t"><h3>Ana Bracho</h3><p class="rol">Electricidad · Instalaciones</p></div>
+          </div>
+          <div class="chips"><span class="chip">Electricidad</span></div>
+          <p class="bio">Tableros, acometidas y distribución eléctrica para eventos y hogar.</p>
+          <dl class="meta">
+            <div><dt>Ciudad</dt><dd><span class="dot"></span>Maracaibo</dd></div>
+            <div><dt>Experiencia</dt><dd>7 años</dd></div>
+            <div><dt>Trabajó en</dt><dd>Independiente</dd></div>
+            <div><dt>Disponibilidad</dt><dd>disponible</dd></div>
+          </dl>
+          <div class="card-foot">
+            
+            <a class="wa" href="https://wa.me/584141239876?text=Hola Ana, te vi en Mi otra pauta y me gustaría contratarte." target="_blank" rel="noopener">
+              <span class="wa-i" aria-hidden="true">✆</span> WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-skills="albanileria plomeria" data-search="rafael ochoa albañilería · mantenimiento caracas albañilería plomería">
+          <div class="card-top">
+            <span class="ch">CH.07</span>
+            <span class="verif" title="Perfil revisado y aprobado">✓ Verificado</span>
+          </div>
+          <div class="who">
+            <span class="avatar" aria-hidden="true">RO</span>
+            <div class="who-t"><h3>Rafael Ochoa</h3><p class="rol">Albañilería · Mantenimiento</p></div>
+          </div>
+          <div class="chips"><span class="chip">Albañilería</span><span class="chip">Plomería</span></div>
+          <p class="bio">Albañilería, plomería y reparaciones generales del hogar.</p>
+          <dl class="meta">
+            <div><dt>Ciudad</dt><dd><span class="dot"></span>Caracas</dd></div>
+            <div><dt>Experiencia</dt><dd>20 años</dd></div>
+            <div><dt>Trabajó en</dt><dd>Independiente</dd></div>
+            <div><dt>Disponibilidad</dt><dd>tiempo completo</dd></div>
+          </dl>
+          <div class="card-foot">
+            
+            <a class="wa" href="https://wa.me/584121239876?text=Hola Rafael, te vi en Mi otra pauta y me gustaría contratarte." target="_blank" rel="noopener">
+              <span class="wa-i" aria-hidden="true">✆</span> WhatsApp</a>
+          </div>
+        </article>
+        <article class="card" data-skills="video" data-search="daniela pérez video · pantallas led caracas video/led">
+          <div class="card-top">
+            <span class="ch">CH.08</span>
+            <span class="verif" title="Perfil revisado y aprobado">✓ Verificado</span>
+          </div>
+          <div class="who">
+            <span class="avatar" aria-hidden="true">DP</span>
+            <div class="who-t"><h3>Daniela Pérez</h3><p class="rol">Video · Pantallas LED</p></div>
+          </div>
+          <div class="chips"><span class="chip">Video/LED</span></div>
+          <p class="bio">Armado y operación de video walls, switching y contenido.</p>
+          <dl class="meta">
+            <div><dt>Ciudad</dt><dd><span class="dot"></span>Caracas</dd></div>
+            <div><dt>Experiencia</dt><dd>6 años</dd></div>
+            <div><dt>Trabajó en</dt><dd>PixelWall VE</dd></div>
+            <div><dt>Disponibilidad</dt><dd>fines de semana</dd></div>
+          </dl>
+          <div class="card-foot">
+            
+            <a class="wa" href="https://wa.me/584161239876?text=Hola Daniela, te vi en Mi otra pauta y me gustaría contratarte." target="_blank" rel="noopener">
+              <span class="wa-i" aria-hidden="true">✆</span> WhatsApp</a>
+          </div>
+        </article></div>
+      <p class="empty" id="empty">Sin resultados. Probá con otra búsqueda o habilidad.</p>
+    </div>
+  </section>
+
+  <section class="blk" id="sumate">
+    <div class="wrap">
+      <div class="signup reveal">
+        <p class="eyebrow">Pauta 03 · Sumate a la red</p>
+        <h2>¿Tenés otra habilidad? Este también es tu lugar.</h2>
+        <p>Cargá tu perfil en dos minutos: tus oficios, tu ciudad, tu empresa y una carta de trabajo.
+          Lo revisamos y, una vez aprobado, quedás visible para todo el gremio.</p>
+        <button class="btn btn-primary js-open" type="button">Cargar mi perfil</button>
+        <span class="note">Revisión manual antes de publicar · demo interactiva</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <span class="tag">Mi otra pauta</span>
+      <small>Hecho por el gremio, para el gremio · Venezuela 2026</small>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mpTitle">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div>
+          <h3 id="mpTitle">Cargar mi perfil</h3>
+          <p>Probalo — al enviarlo, tu perfil aparece arriba en el directorio marcado como “pendiente”.</p>
+        </div>
+        <button class="x" id="mpClose" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <form class="mp" id="mpForm" novalidate>
+        <div class="mrow two">
+          <div class="mrow"><label class="lbl">Nombre y apellido <span class="req">*</span></label>
+            <input type="text" name="nombre" autocomplete="name"></div>
+          <div class="mrow"><label class="lbl">Ciudad</label>
+            <input type="text" name="ciudad" placeholder="Caracas"></div>
+        </div>
+        <div class="mrow"><label class="lbl">Oficios / habilidades</label>
+          <div class="skillbox"><label><input type="checkbox" value="sonido"><span>Sonido</span></label><label><input type="checkbox" value="iluminacion"><span>Iluminación</span></label><label><input type="checkbox" value="rigging"><span>Rigging</span></label><label><input type="checkbox" value="video"><span>Video/LED</span></label><label><input type="checkbox" value="produccion"><span>Producción</span></label><label><input type="checkbox" value="logistica"><span>Logística</span></label><label><input type="checkbox" value="carpinteria"><span>Carpintería</span></label><label><input type="checkbox" value="albanileria"><span>Albañilería</span></label><label><input type="checkbox" value="electricidad"><span>Electricidad</span></label><label><input type="checkbox" value="plomeria"><span>Plomería</span></label><label><input type="checkbox" value="vidrieria"><span>Vidriería</span></label></div>
+        </div>
+        <div class="mrow two">
+          <div class="mrow"><label class="lbl">Otros (si aplica)</label>
+            <input type="text" name="otros" placeholder="Otra habilidad…"></div>
+          <div class="mrow"><label class="lbl">Disponibilidad</label>
+            <select name="disp">
+              <option>disponible</option><option>freelance</option>
+              <option>fines de semana</option><option>tiempo completo</option>
+            </select></div>
+        </div>
+        <div class="mrow two">
+          <div class="mrow"><label class="lbl">Empresa donde trabaja <span class="req">*</span></label>
+            <input type="text" name="empresa"></div>
+          <div class="mrow"><label class="lbl">WhatsApp</label>
+            <input type="tel" name="tel" placeholder="+58 414 1234567"></div>
+        </div>
+        <div class="mrow"><label class="lbl">Breve descripción</label>
+          <textarea name="bio" placeholder="Contá en una línea qué hacés."></textarea></div>
+        <div class="mrow two">
+          <div class="mrow"><label class="lbl">Carta de trabajo <span class="req">*</span></label>
+            <div class="filebtn"><label class="pick" for="mpCarta">Adjuntar carta</label>
+              <input id="mpCarta" type="file" accept=".pdf,.jpg,.jpeg,.png" hidden>
+              <span class="fname" id="mpCartaName"></span></div></div>
+          <div class="mrow"><label class="lbl">Foto (opcional)</label>
+            <div class="filebtn"><label class="pick" for="mpPhoto">Subir foto</label>
+              <input id="mpPhoto" type="file" accept="image/*" hidden>
+              <span class="fname" id="mpPhotoName"></span></div></div>
+        </div>
+        <p class="err" id="mpErr"></p>
+        <div class="sheet-foot">
+          <button class="btn btn-ghost" type="button" id="mpCancel">Cancelar</button>
+          <button class="btn btn-primary" type="submit">Enviar perfil</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Vercel
+.vercel
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Node (para cuando migremos a Next.js)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.env
+.env.local

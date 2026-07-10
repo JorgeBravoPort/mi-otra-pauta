@@ -382,14 +382,18 @@ form.mp{display:flex;flex-direction:column;gap:15px;margin-top:22px}
           <div class="mr"><label class="lbl">WhatsApp</label><input type="tel" name="tel" placeholder="+58 414 1234567"></div>
         </div>
         <div class="mr"><label class="lbl">Breve descripción</label><textarea name="bio" placeholder="Contá en una línea qué hacés."></textarea></div>
+        <div class="mr"><label class="lbl">Años de experiencia</label>
+          <input type="text" name="anios" inputmode="numeric" placeholder="Ej. 8"></div>
+        <div class="mr"><label class="lbl" style="color:var(--accent)">¿Quién te recomienda? (opcional)</label></div>
         <div class="mr two">
-          <div class="mr"><label class="lbl">Carta de trabajo <span class="req">*</span></label>
-            <div class="filebtn"><label class="pick" for="mpCarta">Adjuntar carta</label>
-              <input id="mpCarta" type="file" accept=".pdf,.jpg,.jpeg,.png" hidden><span class="fname" id="mpCartaN"></span></div></div>
-          <div class="mr"><label class="lbl">Foto (opcional)</label>
-            <div class="filebtn"><label class="pick" for="mpPhoto">Subir foto</label>
-              <input id="mpPhoto" type="file" accept="image/*" hidden><span class="fname" id="mpPhotoN"></span></div></div>
+          <div class="mr"><label class="lbl">Nombre del que recomienda</label>
+            <input type="text" name="recNombre" placeholder="Ej. Luis Guaramato"></div>
+          <div class="mr"><label class="lbl">Su WhatsApp</label>
+            <input type="tel" name="recWa" placeholder="+58 416 1234567"></div>
         </div>
+        <div class="mr"><label class="lbl">Carta de trabajo (opcional)</label>
+          <div class="filebtn"><label class="pick" for="mpCarta">Adjuntar carta</label>
+            <input id="mpCarta" type="file" accept=".pdf,.jpg,.jpeg,.png" hidden><span class="fname" id="mpCartaN"></span></div></div>
         <p class="err" id="mpErr"></p>
         <div class="sheet-f">
           <button class="btn btn-2" type="button" id="mpCancel">Cancelar</button>
@@ -675,38 +679,47 @@ form.mp{display:flex;flex-direction:column;gap:15px;margin-top:22px}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeM();});
   [].slice.call(document.querySelectorAll('.js-open2')).forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();location.hash='#/perfiles';setTimeout(openM,30);});});
 
-  var photoData=null;
-  var pI=document.getElementById('mpPhoto'), pN=document.getElementById('mpPhotoN');
-  pI.addEventListener('change',function(){var f=this.files[0];
-    if(!f){photoData=null;pN.textContent='';pN.classList.remove('ok');return;}
-    pN.textContent='✓ '+f.name;pN.classList.add('ok');
-    var r=new FileReader();r.onload=function(){photoData=r.result;};r.readAsDataURL(f);});
   var cI=document.getElementById('mpCarta'), cN=document.getElementById('mpCartaN');
   cI.addEventListener('change',function(){var f=this.files[0];cN.textContent=f?('✓ '+f.name):'';
     if(f)cN.classList.add('ok');else cN.classList.remove('ok');});
 
-  var chN=DATA.length;
+  function uploadCarta(file){
+    var ext=(file.name.split('.').pop()||'bin').toLowerCase();
+    var key=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+    return SB.storage.from('cartas').upload(key,file,{contentType:file.type||undefined,upsert:false})
+      .then(function(res){ if(res.error) throw res.error; return (res.data&&res.data.path)||key; });
+  }
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var err=document.getElementById('mpErr');
-    var nombre=form.nombre.value.trim(), empresa=form.empresa.value.trim(), carta=cI.files[0];
-    if(!nombre||!empresa||!carta){err.textContent='Faltan datos obligatorios: nombre, empresa y la carta de trabajo.';return;}
+    var btn=form.querySelector('button[type="submit"]');
+    var nombre=form.nombre.value.trim(), empresa=form.empresa.value.trim();
+    if(!nombre||!empresa){err.textContent='Faltan datos obligatorios: nombre y empresa.';return;}
+    if(!SB){err.textContent='No hay conexión con la base. Recargá la página e intentá de nuevo.';return;}
     err.textContent='';
     var checks=[].slice.call(form.querySelectorAll('#mpSkills input:checked')).map(function(i){return i.value;});
     var otros=form.otros.value.trim();
-    chN++;
-    var p={slug:'nuevo-'+chN+'-'+norm(nombre).replace(/[^a-z0-9]+/g,'-'),ch:('0'+chN).slice(-2),
-      nombre:nombre,rol:(checks.map(function(v){return SKILLS[v];}).concat(otros?[otros]:[]).slice(0,2).join(' · ')||'Oficios varios'),
-      skills:checks,extraChips:otros?[otros]:[],ciudad:form.ciudad.value.trim()||'—',
-      anios:'',empresa:empresa,disp:form.disp.value,rec:false,wa:form.tel.value.replace(/[^0-9]/g,''),
-      bio:form.bio.value.trim()||'Perfil recién cargado, pendiente de revisión.',pend:true,photo:photoData,dest:false};
-    DATA.unshift(p);
-    closeM(); form.reset(); photoData=null; pN.textContent='';pN.classList.remove('ok');cN.textContent='';cN.classList.remove('ok');
-    var t=document.getElementById('toast');
-    t.textContent='¡Perfil recibido! Queda pendiente hasta que el admin lo apruebe.';
-    t.classList.add('show');setTimeout(function(){t.classList.remove('show');},4200);
-    if(location.hash==='#/perfiles'||location.hash==='#/'||location.hash===''){location.hash='#/perfiles';render();}
-    else {location.hash='#/perfiles';}
+    var skills=checks.slice(); if(otros) skills.push(otros);
+    var rol=checks.map(function(v){return SKILLS[v]||v;}).concat(otros?[otros]:[]).slice(0,2).join(' · ')||'Oficios varios';
+    var recN=form.recNombre.value.trim(), recW=form.recWa.value.replace(/[^0-9]/g,'');
+    var anios=parseInt((form.anios.value||'').replace(/[^0-9]/g,''),10);
+    var payload={nombre:nombre,rol:rol,skills:skills,ciudad:form.ciudad.value.trim()||null,
+      anios:isNaN(anios)?null:anios,empresa:empresa,disp:form.disp.value,
+      wa:form.tel.value.replace(/[^0-9]/g,'')||null,bio:form.bio.value.trim()||null,
+      recomendado_por:recN?(recW?{nombre:recN,wa:recW}:{nombre:recN}):null};
+    var oldTxt=btn.textContent; btn.disabled=true; btn.textContent='Enviando…';
+    var cartaFile=cI.files[0];
+    (cartaFile?uploadCarta(cartaFile):Promise.resolve(null))
+      .then(function(path){ if(path) payload.carta_path=path; return SB.from('personas').insert(payload); })
+      .then(function(res){ if(res&&res.error) throw res.error;
+        closeM(); form.reset(); cN.textContent=''; cN.classList.remove('ok');
+        btn.disabled=false; btn.textContent=oldTxt;
+        var t=document.getElementById('toast');
+        t.textContent='¡Perfil recibido! Queda pendiente hasta que un admin lo apruebe.';
+        t.classList.add('show'); setTimeout(function(){t.classList.remove('show');},4600);
+      })
+      .catch(function(ex){ err.textContent='No se pudo enviar: '+((ex&&ex.message)||ex)+'. Probá de nuevo.';
+        btn.disabled=false; btn.textContent=oldTxt; });
   });
 
   function fireVerify(el){var wa=el.getAttribute('data-vwa'),txt=el.getAttribute('data-vtxt');
